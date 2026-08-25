@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abogado en Línea — Defensa moderna, accesible y profesional</title>
+<style>
+  :root{
+    --azul-oscuro:#0f2a4a;
+    --azul:#1c3f66;
+    --dorado:#c9a35d;
+    --fondo:#f7f8fa;
+    --texto:#2c3540;
+    --texto-suave:#5b6670;
+    --blanco:#ffffff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    color:var(--texto);
+    background:var(--fondo);
+    line-height:1.6;
+  }
+  h1,h2,h3{ font-family:'Georgia', serif; }
+  a{ text-decoration:none; color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .container{ max-width:1150px; margin:0 auto; padding:0 24px; }
+
+  /* NAV */
+  header{
+    background:var(--blanco);
+    border-bottom:1px solid #e7e9ec;
+    position:sticky; top:0; z-index:50;
+  }
+  nav.container{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; flex-wrap:wrap; gap:12px;
+  }
+  .logo-mini{ display:flex; align-items:center; gap:10px; font-weight:700; color:var(--azul-oscuro); font-size:1.05rem; }
+  .logo-mini svg{ width:26px; height:26px; }
+  .nav-links{ display:flex; align-items:center; gap:24px; flex-wrap:wrap; font-size:.93rem; color:#38424c; }
+  .nav-links a:hover{ color:var(--azul-oscuro); }
+
+  .btn{ display:inline-block; padding:11px 22px; border-radius:6px; font-weight:600; font-size:.88rem; cursor:pointer; border:none; }
+  .btn-primary{ background:var(--azul-oscuro); color:#fff; }
+  .btn-primary:hover{ background:var(--azul); }
+  .btn-outline{ border:1.5px solid var(--azul-oscuro); color:var(--azul-oscuro); background:transparent; }
+  .btn-outline:hover{ background:var(--azul-oscuro); color:#fff; }
+  .btn-whatsapp{ background:#25D366; color:#fff; }
+  .btn-whatsapp:hover{ background:#1ebe57; }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(155deg, #f7f9fb 0%, #eef2f6 45%, #e6ecf3 100%);
+    color:var(--azul-oscuro);
+    padding:80px 0 90px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:-120px; right:-120px;
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(201,163,93,.20), rgba(201,163,93,0) 70%);
+    filter:blur(10px);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; bottom:-160px; left:-140px;
+    width:380px; height:380px; border-radius:50%;
+    background:radial-gradient(circle at 60% 40%, rgba(28,63,102,.14), rgba(28,63,102,0) 70%);
+    filter:blur(10px);
+  }
+  .hero-inner{ position:relative; z-index:2; }
+  .hero-logo-wrap{
+    width:150px; height:150px; margin:0 auto 14px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-logo-wrap img{ width:100%; }
+  .hero .rule{ width:70px; height:2px; background:var(--dorado); margin:18px auto; }
+  .hero .tagline{ font-size:1.15rem; color:var(--azul); margin-bottom:30px; text-align:center; font-style:italic; }
+  .hero p.desc{ max-width:620px; margin:0 auto 14px; color:#48586b; font-size:1.02rem; text-align:center; }
+
+  .compromiso-card{
+    position:relative; z-index:2;
+    max-width:800px; margin:50px auto 0;
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    color:var(--texto);
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:0 30px 60px -25px rgba(15,42,74,.25);
+    padding:48px 44px;
+  }
+  .compromiso-card h2{ color:var(--azul-oscuro); font-size:1.4rem; margin-bottom:22px; text-align:center; }
+  .compromiso-lista{ list-style:none; display:grid; gap:14px; }
+  .compromiso-lista li{ display:flex; align-items:flex-start; gap:10px; font-size:.98rem; }
+  .compromiso-lista li::before{ content:"✓"; color:var(--dorado); font-weight:700; }
+
+  /* SECTION GENERAL */
+  section{ padding:80px 0; }
+  .section-title{ text-align:center; color:var(--azul-oscuro); font-size:2rem; margin-bottom:10px; }
+  .section-rule{ width:60px; height:2px; background:var(--dorado); margin:0 auto 18px; }
+  .section-sub{ text-align:center; color:var(--texto-suave); max-width:600px; margin:0 auto 50px; font-size:1.02rem; }
+
+  /* AREAS */
+  .areas-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:24px; }
+  .area-card{
+    background:var(--blanco); border:1px solid #e7e9ec; border-radius:14px;
+    padding:34px 26px; text-align:center;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .area-card:hover{ transform:translateY(-4px); box-shadow:0 16px 30px -18px rgba(15,42,74,.25); }
+  .area-icon{
+    width:46px; height:46px; margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--azul-oscuro);
+  }
+  .area-icon svg{ width:100%; height:100%; }
+  .area-card h3{ color:var(--azul-oscuro); font-size:1.1rem; margin-bottom:8px; }
+  .area-card p{ color:var(--texto-suave); font-size:.92rem; }
+
+  /* COMO FUNCIONA */
+  .como-funciona{
+    background:linear-gradient(180deg, rgba(15,42,74,.85), rgba(15,42,74,.7)),
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="%23c7d2de"/></svg>');
+    background-size:cover;
+    color:#fff;
+  }
+  .como-funciona .section-title{ color:#fff; }
+  .como-funciona .section-sub{ color:#d7e0ea; }
+  .pasos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:30px; }
+  .paso{ text-align:center; padding:0 10px; }
+  .paso .num{
+    width:46px; height:46px; border-radius:50%; border:2px solid var(--dorado);
+    display:flex; align-items:center; justify-content:center; font-weight:700; margin:0 auto 18px;
+  }
+  .paso h3{ font-size:1.05rem; margin-bottom:8px; }
+  .paso p{ color:#d7e0ea; font-size:.92rem; }
+
+  /* TESTIMONIOS */
+  .testi-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:24px; }
+  .testi-card{ background:var(--blanco); border-radius:14px; padding:30px; border-left:4px solid var(--dorado); }
+  .estrellas{ color:var(--dorado); margin-bottom:14px; letter-spacing:2px; }
+  .testi-card p{ color:var(--texto); font-style:italic; margin-bottom:16px; }
+  .testi-autor{ font-weight:700; color:var(--azul-oscuro); font-size:.9rem; }
+
+  /* CONTACTO */
+  .contacto{ background:var(--blanco); text-align:center; }
+  .contacto-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    max-width:900px; margin:50px auto 0; border-top:1px solid #e7e9ec;
+    text-align:center;
+  }
+  .contacto-item{ padding:34px 24px; border-bottom:1px solid #e7e9ec; border-left:1px solid #e7e9ec; }
+  .contacto-item:first-child{ border-left:none; }
+  .contacto-item svg{ width:30px; height:30px; margin:0 auto 14px; color:var(--azul-oscuro); }
+  .contacto-item .label{ text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; color:var(--texto-suave); margin-bottom:8px; font-weight:700; }
+  .contacto-item .valor{ font-size:1.05rem; color:var(--texto); }
+  .contacto-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:40px; }
+  .calendario-embed{
+    max-width:900px; margin:50px auto 0;
+    border-radius:14px; overflow:hidden;
+    box-shadow:0 16px 40px -20px rgba(15,42,74,.25);
+    border:1px solid #e7e9ec;
+  }
+  .calendario-embed iframe{
+    width:100%; height:650px; border:none; display:block;
+  }
+  @media (max-width:720px){
+    .calendario-embed iframe{ height:550px; }
+  }
+
+  footer{ background:#0a1c33; color:#8fa1b8; text-align:center; padding:26px 0; font-size:.85rem; }
+
+  @media (max-width:720px){
+    .nav-links{ display:none; }
+    .hero{ padding:60px 0 40px; }
+    .compromiso-card{ padding:30px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo-mini">
+      <img src="assets/emblema-navy.png" alt="Abogado en Línea" style="width:32px; height:auto;">
+      Abogado en Línea
+    </div>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#areas">Áreas</a>
+      <a href="#como-funciona">Cómo Funciona</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="https://calendar.app.google/QiwCwYM1n27Ku8JL6" target="_blank" class="btn btn-primary">Agendar Consulta</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container hero-inner">
+    <div class="hero-logo-wrap">
+      <img src="assets/logo-navy-completo.png" alt="Abogado en Línea — Tu defensa, a un clic de distancia">
+    </div>
+    <p class="tagline">Defensa moderna, accesible y profesional.</p>
+    <p class="desc">Somos un equipo jurídico moderno y digital que trabaja para acercar la justicia a todas las personas, sin barreras económicas ni procesos complicados.</p>
+    <p class="desc">Disponemos de oficinas en Melipilla y Viña del Mar, y atendemos online a todo Chile con un enfoque humano y moderno. Ofrecemos comunicación clara y acompañamiento real en cada etapa.</p>
+
+    <div class="compromiso-card">
+      <h2>Nuestro compromiso con tus derechos</h2>
+      <ul class="compromiso-lista">
+        <li>Claridad total: sin letra chica</li>
+        <li>Comunicación directa y sin enredos en cada etapa del proceso</li>
+        <li>Acompañamiento real, humano y cercano</li>
+        <li>Atención online a todo Chile, sin barreras geográficas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="container">
+    <h2 class="section-title">Áreas de Práctica</h2>
+    <div class="section-rule"></div>
+    <p class="section-sub">Acompañamiento legal especializado, con atención personalizada en cada etapa del proceso.</p>
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M4 20c0-3 2.5-5 5-5s5 2 5 5M14 20c0-2.5 1.8-4 3.5-4s3.5 1.5 3.5 4"/></svg></div>
+        <h3>Familia</h3>
+        <p>Protección, acuerdos y soluciones claras.</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="10" width="10" height="10" rx="1"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></div>
+        <h3>Penal</h3>
+        <p>Defensa técnica seria y estratégica.</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="9" width="12" height="11" rx="1"/><path d="M9 9V7a3 3 0 0 1 6 0v2M9 13h.01M15 13h.01"/></svg></div>
+        <h3>Laboral</h3>
+        <p>Despidos, tutelas y derechos laborales.</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3>Asesoría a Pymes</h3>
+        <p>Cumplimiento, contratos y respaldo continuo.</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-6 8 6M6 10v9h12v-9"/></svg></div>
+        <h3>Asesoría Inmobiliaria</h3>
+        <p>Contratos, arriendos, promesas, disputas, seguros y corretaje inmobiliario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="como-funciona" id="como-funciona">
+  <div class="container">
+    <h2 class="section-title">Cómo Funciona</h2>
+    <div class="section-rule"></div>
+    <p class="section-sub">Tres pasos simples para recibir asesoría legal sin salir de tu casa.</p>
+    <div class="pasos">
+      <div class="paso">
+        <div class="num">1</div>
+        <h3>Agenda tu consulta</h3>
+        <p>Elige el horario que te quede cómodo desde el formulario de contacto o WhatsApp.</p>
+      </div>
+      <div class="paso">
+        <div class="num">2</div>
+        <h3>Conversamos tu caso</h3>
+        <p>Videollamada o llamada telefónica para entender tu situación en detalle.</p>
+      </div>
+      <div class="paso">
+        <div class="num">3</div>
+        <h3>Recibís un plan de acción</h3>
+        <p>Te explicamos tus opciones legales y los próximos pasos a seguir, sin letra chica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <div class="container">
+    <h2 class="section-title">Testimonios de Clientes</h2>
+    <div class="section-rule"></div>
+    <p class="section-sub">La experiencia de quienes ya confiaron en nosotros.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="estrellas">★★★★★</div>
+        <p>"Un servicio humano y rápido. Me explicaron todo con claridad y sentí acompañamiento real en mi caso."</p>
+        <div class="testi-autor">— María A., Melipilla</div>
+      </div>
+      <div class="testi-card">
+        <div class="estrellas">★★★★★</div>
+        <p>"Nunca había recibido una asesoría tan clara. Todo online, directo y sin enredos. Lo recomiendo totalmente."</p>
+        <div class="testi-autor">— Claudio S., Viña del Mar</div>
+      </div>
+      <div class="testi-card">
+        <div class="estrellas">★★★★★</div>
+        <p>"Me ayudaron en un momento difícil. Sentí un trato cercano y profesional desde el primer mensaje."</p>
+        <div class="testi-autor">— Daniela R., Maipú</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="container">
+    <h2 class="section-title">Contacto</h2>
+    <div class="section-rule"></div>
+    <p class="section-sub">Escríbenos y coordinamos un horario para conversar sobre tu caso.</p>
+
+    <div class="contacto-grid">
+      <div class="contacto-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.62 2.65a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.43-1.19a2 2 0 0 1 2.11-.45c.86.29 1.75.5 2.65.62A2 2 0 0 1 22 16.92z"/></svg>
+        <div class="label">Teléfono</div>
+        <div class="valor">+56 9 7345 1615</div>
+      </div>
+      <div class="contacto-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <div class="label">Correo</div>
+        <div class="valor">contacto@abogadoenlinea.info</div>
+      </div>
+      <div class="contacto-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="label">Presencia</div>
+        <div class="valor">Región Metropolitana y Región de Valparaíso</div>
+      </div>
+      <div class="contacto-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <div class="label">Atención</div>
+        <div class="valor">Online en todo Chile</div>
+      </div>
+    </div>
+
+    <div class="contacto-actions">
+      <a href="https://calendar.app.google/QiwCwYM1n27Ku8JL6" target="_blank" class="btn btn-primary">Agendar Consulta</a>
+      <a href="https://wa.me/56973451615" target="_blank" class="btn btn-whatsapp">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/emblema-blanco.png" alt="Abogado en Línea" style="width:40px; margin:0 auto 10px;">
+  © 2026 Abogado en Línea. Todos los derechos reservados.
+</footer>
+
+</body>
+</html>
